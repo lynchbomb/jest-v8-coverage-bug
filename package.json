@@ -1,0 +1,15 @@
+{
+  "name": "jest-v8-runinband-bug",
+  "private": true,
+  "description": "Minimal reproduction: --runInBand degrades V8 coverage data (Node >= 20.10.0)",
+  "scripts": {
+    "test:calculator-only": "jest --coverage --coverageDirectory=coverage-calculator-only src/__tests__/calculator.test.js",
+    "test:validator-only": "jest --coverage --coverageDirectory=coverage-validator-only src/__tests__/validator.test.js",
+    "test:runinband": "jest --coverage --coverageDirectory=coverage-runinband --runInBand",
+    "test:parallel": "jest --coverage --coverageDirectory=coverage-parallel",
+    "reproduce": "node reproduce.js"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
